@@ -1,0 +1,124 @@
+body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; }
+.modal { display: none; } .modal.active { display: flex; }
+.drawn-box { position: absolute; border: 2px dashed #007bff; background-color: rgba(0, 123, 255, 0.2); pointer-events: none; }
+.interactive-button-box { position: absolute; border: 2px dashed #4ade80; background-color: rgba(74, 222, 128, 0.2); pointer-events: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.image-overlay-box { position: absolute; border: 2px dashed #8a2be2; background-size: contain; background-repeat: no-repeat; background-position: center; pointer-events: auto; cursor: move; }
+.video-overlay-box { position: absolute; border: 2px dashed #ff4500; background-size: cover; background-position: center; pointer-events: auto; cursor: move; }
+.video-overlay-box iframe { pointer-events: none; }
+.field-label { position: absolute; background: #007bff; color: white; padding: 2px 5px; font-size: 10px; border-radius: 3px; user-select: none; pointer-events: none; }
+.correct-answer { border-color: #28a745 !important; background-color: rgba(40, 167, 69, 0.1) !important; }
+.incorrect-answer { border-color: #dc3545 !important; background-color: rgba(220, 53, 69, 0.2) !important; }
+.required-field-error { border: 2px solid #dc3545 !important; box-shadow: 0 0 5px rgba(220, 53, 69, 0.5); }
+.feedback-icon { position: absolute; width: 20px; height: 20px; background-color: #ffc107; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; cursor: pointer; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,0.2); z-index: 10; pointer-events: auto; }
+#annotation-toolbar button.active { background-color: #3b82f6; color: white; }
+.speech-bubble { position: absolute; background: #fff; border: 2px solid; border-radius: 10px; padding: 8px; font-size: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); pointer-events: all; cursor: move; }
+.speech-bubble::after { content: ''; position: absolute; bottom: -12px; left: 20px; border-width: 12px 12px 0; border-style: solid; border-color: #000 transparent transparent transparent; }
+
+.delete-mode .drawn-box, .delete-mode .interactive-button-box, .delete-mode .speech-bubble, .delete-mode .annotation-svg { pointer-events: all !important; cursor: pointer !important; }
+.delete-mode .drawn-box:hover, .delete-mode .interactive-button-box:hover { border-color: #dc3545 !important; background-color: rgba(220, 53, 69, 0.4) !important; }
+.delete-mode .speech-bubble:hover { border-color: #dc3545 !important; background-color: rgba(220, 53, 69, 0.2); }
+.delete-mode .annotation-svg:hover .click-line { stroke: rgba(220, 53, 69, 0.5) !important; }
+
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; }
+.accordion-content.open { max-height: 2500px; }
+
+#page-thumbnails-list .thumbnail { border: 2px solid transparent; cursor: pointer; transition: border-color 0.2s; }
+#page-thumbnails-list .thumbnail.active { border-color: #3b82f6; }
+.page-delete-btn { position: absolute; top: -8px; right: -8px; background-color: #dc3545; color: white; border-radius: 9999px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.thumbnail-container:hover .page-delete-btn { opacity: 1; }
+.action-input-container { display: none; }
+.action-input-container.visible { display: block; }
+#action-feedback-modal-content .aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+#action-feedback-modal-content .aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.correction-bubble {
+    position: absolute;
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    color: #155724;
+    background-color: #d4edda;
+    pointer-events: none;
+    z-index: 10;
+    padding: 4px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.correction-bubble::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: calc(100% - 1px);
+    margin-top: -6px;
+    border-width: 6px 8px 6px 0;
+    border-style: solid;
+    border-color: transparent #28a745 transparent transparent;
+}
+
+.drawn-box.interactive, .interactive-button-box.interactive {
+    pointer-events: auto;
+    cursor: move;
+}
+.resize-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #007bff;
+    border: 1px solid white;
+    z-index: 20;
+}
+.resize-handle.nw { top: -5px; left: -5px; cursor: nwse-resize; }
+.resize-handle.ne { top: -5px; right: -5px; cursor: nesw-resize; }
+.resize-handle.sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.resize-handle.se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.resize-handle.n { top: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.resize-handle.s { bottom: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.resize-handle.w { top: 50%; left: -5px; transform: translateY(-50%); cursor: ew-resize; }
+.resize-handle.e { top: 50%; right: -5px; transform: translateY(-50%); cursor: ew-resize; }
+
+#image-editor-container {
+    position: relative;
+    overflow: auto;
+    max-height: 70vh;
+}
+#editor-image-wrapper {
+    transform-origin: top left;
+    transition: transform 0.2s ease-out;
+}
+#student-page-form input,
+#student-page-form textarea,
+#student-page-form select {
+    box-sizing: border-box;
+}
+ .hint-icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #17a2b8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* --- FIX FOR UNREADABLE DROPDOWNS (FORCEFUL VERSION) --- */
+.readable-dropdown {
+  box-sizing: border-box !important;
+  
+  /* Make the box taller */
+  height: 48px !important; 
+  
+  /* Shrink the text inside */
+  font-size: 14px !important;
+
+  /* Adjust vertical alignment and horizontal spacing */
+  line-height: 46px !important; /* Helps center text vertically in the taller box */
+  padding: 0 15px !important; /* Adds space on the left and right */
+}
